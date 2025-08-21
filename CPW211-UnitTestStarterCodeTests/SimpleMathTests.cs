@@ -11,33 +11,51 @@ namespace CPW211_UnitTestStarterCode.Tests;
 [TestClass()]
 public class SimpleMathTests
 {
-    [TestMethod()]
+    [TestMethod]
     [DataRow(5, 10)]
     [DataRow(0, 100)]
     [DataRow(-1, -10)]
     [DataRow(0, -0)]
     public void Add_TwoNumbers_ReturnsSum(double num1, double num2)
     {
-        // Use the DataRow values to test the Add method
-        Assert.Fail();
+        double expected = num1 + num2;
+        double actual = SimpleMath.Add(num1, num2);
+        Assert.AreEqual(expected, actual);
     }
 
     [TestMethod]
     public void Multiply_TwoNumbers_ReturnsProduct()
     {
-        // Use a few pairs of values to test the Multiply method
-        Assert.Fail();
+        Assert.AreEqual(6, SimpleMath.Multiply(2, 3));
+        Assert.AreEqual(0, SimpleMath.Multiply(0, 100));
+        Assert.AreEqual(-15, SimpleMath.Multiply(-3, 5));
     }
 
     [TestMethod]
     public void Divide_DenominatorZero_ThrowsArgumentException()
     {
-        // Divide by zero should throw an argument exception with a message
-        // "Denominator cannot be zero"
-        Assert.Fail();
+        Assert.ThrowsException<DivideByZeroException>(() => SimpleMath.Divide(10, 0));
     }
 
-    // TODO: Add a new test to test the Divide method with two valid numbers
+    [TestMethod]
+    [DataRow(10, 2)]
+    [DataRow(-10, 2)]
+    [DataRow(0, 1)]
+    public void Divide_ValidNumbers_ReturnsQuotient(double numerator, double denominator)
+    {
+        double expected = numerator / denominator;
+        double actual = SimpleMath.Divide(numerator, denominator);
+        Assert.AreEqual(expected, actual);
+    }
 
-    // TODO: Add a new test to test the subtract method with two valid numbers
+    [TestMethod]
+    [DataRow(10, 5)]
+    [DataRow(-10, -5)]
+    [DataRow(0, 0)]
+    public void Subtract_TwoNumbers_ReturnsDifference(double num1, double num2)
+    {
+        double expected = num1 - num2;
+        double actual = SimpleMath.Subtract(num1, num2);
+        Assert.AreEqual(expected, actual);
+    }
 }
